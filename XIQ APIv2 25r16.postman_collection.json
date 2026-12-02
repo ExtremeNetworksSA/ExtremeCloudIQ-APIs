@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "c7c65a79-2a49-4ce9-b06a-9c9baa07b3b4",
-    "name": "XIQ APIv2 25r14",
+    "name": "XIQ APIv2 25r16",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "4056946",
     "_collection_link": "https://go.postman.co/collection/4056946-c7c65a79-2a49-4ce9-b06a-9c9baa07b3b4?source=collection_link"
@@ -5342,6 +5342,72 @@
           "response": []
         },
         {
+          "name": "Update a Floor Size",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful PUT request\", function () {\n    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\n});\n\npm.test(\"Body includes data \", function () {\n    pm.expect(pm.response.text()).to.include(\"walls\");\n    console.log(pm.test)\n});\n pm.test(\"Response time is less than 1000ms\", function () {\n        pm.expect(pm.response.responseTime).to.be.below(1000);\n    });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwttoken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metric_height\": 0.1,\n  \"metric_width\": 0.1,\n  \"length_unit\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/locations/floor/:floorId/resize",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locations",
+                "floor",
+                ":floorId",
+                "resize"
+              ],
+              "variable": [
+                {
+                  "key": "floorId",
+                  "value": "{{floor_id}}"
+                }
+              ]
+            },
+            "description": "Replaces the complete set of walls on the specified floor with the provided list. This is the only wall-write XAPI exposed for plan imports."
+          },
+          "response": []
+        },
+        {
           "name": "Get Floor by ID",
           "event": [
             {
@@ -5640,6 +5706,183 @@
                 "floorplan"
               ]
             }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all floor perimeters",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful GET request\", function () {\n    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\n});\n\npm.test(\"Body includes data\", function () {\n    pm.expect(pm.response.text()).to.include(\"id\");\n    console.log(pm.test)\n});\n pm.test(\"Response time is less than 1000ms\", function () {\n        pm.expect(pm.response.responseTime).to.be.below(1000);\n    });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwttoken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/locations/folder/:folderId/perimeters",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locations",
+                "folder",
+                ":folderId",
+                "perimeters"
+              ],
+              "variable": [
+                {
+                  "key": "folderId",
+                  "value": "{{floor_id}}"
+                }
+              ]
+            },
+            "description": "Retrieve the list of zones in folder by folder ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Create floor perimeter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful POST request\", function () {\n    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\n});\n\npm.test(\"Body includes data\", function () {\n    pm.expect(pm.response.text()).to.include(\"id\");\n    console.log(pm.test)\n});\n pm.test(\"Response time is less than 1000ms\", function () {\n        pm.expect(pm.response.responseTime).to.be.below(1000);\n    });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwttoken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 0,\n  \"type\": \"string\",\n  \"vertexes\": [\n    {\n      \"x\": 0.1,\n      \"y\": 0.1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/locations/folder/:folderId/perimeters",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locations",
+                "folder",
+                ":folderId",
+                "perimeters"
+              ],
+              "variable": [
+                {
+                  "key": "folderId",
+                  "value": "{{floor_id}}"
+                }
+              ]
+            },
+            "description": "Retrieve the list of zones in folder by folder ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a perimeter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful POST request\", function () {\n    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\n});\n\npm.test(\"Body includes data\", function () {\n    pm.expect(pm.response.text()).to.include(\"id\");\n    console.log(pm.test)\n});\n pm.test(\"Response time is less than 1000ms\", function () {\n        pm.expect(pm.response.responseTime).to.be.below(1000);\n    });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwttoken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 0,\n  \"type\": \"string\",\n  \"vertexes\": [\n    {\n      \"x\": 0.1,\n      \"y\": 0.1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/locations/folder/:folderId/perimeters",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locations",
+                "folder",
+                ":folderId",
+                "perimeters"
+              ],
+              "variable": [
+                {
+                  "key": "folderId",
+                  "value": "{{floor_id}}"
+                }
+              ]
+            },
+            "description": "Retrieve the list of zones in folder by folder ID."
           },
           "response": []
         },
@@ -19412,30 +19655,12 @@
           "name": "Export all Client Health Data to CSV",
           "event": [
             {
-              "listen": "prerequest",
-              "script": {
-                "exec": [
-                  ""
-                ],
-                "type": "text/javascript",
-                "packages": {},
-                "requests": {}
-              }
-            },
-            {
               "listen": "test",
               "script": {
-                "exec": [
-                  "pm.test(\"Successful POST request\", function () {",
-                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-                  "});",
-                  " pm.test(\"Response time is less than 1000ms\", function () {",
-                  "        pm.expect(pm.response.responseTime).to.be.below(1000);",
-                  "    });"
-                ],
                 "type": "text/javascript",
-                "packages": {},
-                "requests": {}
+                "exec": [
+                  "pm.test(\"Successful POST request\", function () {\n    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\n});\n pm.test(\"Response time is less than 1000ms\", function () {\n        pm.expect(pm.response.responseTime).to.be.below(1000);\n    });"
+                ]
               }
             }
           ],
@@ -19497,7 +19722,7 @@
                 {
                   "key": "sortField",
                   "value": "",
-                  "description": "Sort Field\n\nAvailable values : OPERATING_SYSTEM, FREQUENCY, SSID, CONNECTION_STATUS, ALIAS, CLIENT_MAC, CATEGORY_ASSIGNMENT, USER_PROFILE, CLIENT_IP, CONNECTED_DEVICE_MAC, ENCRYPTION, IPV4, IPV6, VLAN, RSSI, SNR, AIR_TIME, CLIENT_DEVICE_ID, RX_CLIENT_RETIRES, TX_CLIENT_RETIRES, AUTHENTICATION",
+                  "description": "Sort Field\n\nAvailable values : OPERATING_SYSTEM, FREQUENCY, SSID, CONNECTION_STATUS, ALIAS, CLIENT_MAC, CATEGORY_ASSIGNMENT, USER_PROFILE, CLIENT_IP, CONNECTED_DEVICE_MAC, ENCRYPTION, IPV4, IPV6, VLAN, RSSI, SNR, AIR_TIME, CLIENT_DEVICE_ID, RX_CLIENT_RETRIES, TX_CLIENT_RETRIES, AUTHENTICATION",
                   "disabled": true
                 },
                 {
@@ -19700,34 +19925,12 @@
           "name": "Wireless client health grid",
           "event": [
             {
-              "listen": "prerequest",
-              "script": {
-                "exec": [
-                  ""
-                ],
-                "type": "text/javascript",
-                "packages": {},
-                "requests": {}
-              }
-            },
-            {
               "listen": "test",
               "script": {
-                "exec": [
-                  "pm.test(\"Successful POST request\", function () {",
-                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-                  "});",
-                  "pm.test(\"Body includes data \", function () {",
-                  "    pm.expect(pm.response.text()).to.include(\"data\");",
-                  "    console.log(pm.test)",
-                  "});",
-                  " pm.test(\"Response time is less than 1000ms\", function () {",
-                  "        pm.expect(pm.response.responseTime).to.be.below(1000);",
-                  "    });"
-                ],
                 "type": "text/javascript",
-                "packages": {},
-                "requests": {}
+                "exec": [
+                  "pm.test(\"Successful POST request\", function () {\n    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\n});\npm.test(\"Body includes data \", function () {\n    pm.expect(pm.response.text()).to.include(\"data\");\n    console.log(pm.test)\n});\n pm.test(\"Response time is less than 1000ms\", function () {\n        pm.expect(pm.response.responseTime).to.be.below(1000);\n    });"
+                ]
               }
             }
           ],
@@ -19799,7 +20002,7 @@
                 {
                   "key": "sortField",
                   "value": "",
-                  "description": "Sort Field\n\nAvailable values : OPERATING_SYSTEM, FREQUENCY, SSID, CONNECTION_STATUS, ALIAS, CLIENT_MAC, CATEGORY_ASSIGNMENT, USER_PROFILE, CLIENT_IP, CONNECTED_DEVICE_MAC, ENCRYPTION, IPV4, IPV6, VLAN, RSSI, SNR, AIR_TIME, CLIENT_DEVICE_ID, RX_CLIENT_RETIRES, TX_CLIENT_RETIRES, AUTHENTICATION",
+                  "description": "Sort Field\n\nAvailable values : OPERATING_SYSTEM, FREQUENCY, SSID, CONNECTION_STATUS, ALIAS, CLIENT_MAC, CATEGORY_ASSIGNMENT, USER_PROFILE, CLIENT_IP, CONNECTED_DEVICE_MAC, ENCRYPTION, IPV4, IPV6, VLAN, RSSI, SNR, AIR_TIME, CLIENT_DEVICE_ID, RX_CLIENT_RETRIES, TX_CLIENT_RETRIES, AUTHENTICATION",
                   "disabled": true
                 },
                 {
@@ -26821,21 +27024,10 @@
             {
               "listen": "test",
               "script": {
-                "exec": [
-                  "pm.test(\"Successful GET request\", function () {",
-                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-                  "});",
-                  "",
-                  "pm.test(\"Body includes data \", function () {",
-                  "    pm.expect(pm.response.text()).to.include(\"request_id\");",
-                  "    console.log(pm.test)",
-                  "});",
-                  " pm.test(\"Response time is less than 1000ms\", function () {",
-                  "        pm.expect(pm.response.responseTime).to.be.below(1000);",
-                  "    });"
-                ],
                 "type": "text/javascript",
-                "packages": {}
+                "exec": [
+                  "pm.test(\"Successful GET request\", function () {\n    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\n});\n\npm.test(\"Body includes data \", function () {\n    pm.expect(pm.response.text()).to.include(\"request_id\");\n    console.log(pm.test)\n});\n pm.test(\"Response time is less than 1000ms\", function () {\n        pm.expect(pm.response.responseTime).to.be.below(1000);\n    });"
+                ]
               }
             }
           ],
@@ -26870,7 +27062,7 @@
                 {
                   "key": "deviceIds",
                   "value": "{{device_id}}",
-                  "description": "The target device IDs"
+                  "description": "The target device IDs. It is recommended to include up to 100 device IDs per request."
                 }
               ]
             }
